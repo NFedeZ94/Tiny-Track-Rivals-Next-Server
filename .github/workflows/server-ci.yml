@@ -1,4 +1,4 @@
-name: Verifica TTR Server R16B
+name: Verifica TTR Server R16B.1
 on:
   workflow_dispatch:
   push:
@@ -18,10 +18,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "a9c984583c98db7c0076e65496417d31fbbf4281fc4e7464033ee08537a29071  r16b-server.zip" | sha256sum -c -
-          unzip -tq r16b-server.zip
+          echo "b08b6502a3a0d28a70bcb0422c7327065afd4d5e46b1c699a611fdfc03b3634b  r16b1-server.zip" | sha256sum -c -
+          unzip -tq r16b1-server.zip
           mkdir -p _server
-          unzip -q r16b-server.zip -d _server
+          unzip -q r16b1-server.zip -d _server
       - name: Collaudo del server
         working-directory: _server
         run: npm test
