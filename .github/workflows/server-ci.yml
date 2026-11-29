@@ -1,0 +1,27 @@
+name: Verifica TTR Server R16A.1
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica ed estrai il pacchetto
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "bb4b5566919e22d028ef66e4ed8c2e9f49713a30c97fa97e0ec4664bf31f51ad  r16a-reconnect-server.zip" | sha256sum -c -
+          unzip -tq r16a-reconnect-server.zip
+          mkdir -p _server
+          unzip -q r16a-reconnect-server.zip -d _server
+      - name: Collaudo del server
+        working-directory: _server
+        run: npm test
