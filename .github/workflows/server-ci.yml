@@ -1,4 +1,4 @@
-name: Verifica TTR Server R16B.3
+name: Verifica TTR Server R16B.4-reverse1
 on:
   workflow_dispatch:
   push:
@@ -22,6 +22,7 @@ jobs:
           unzip -tq r16b3-server.zip
           mkdir -p _server
           unzip -q r16b3-server.zip -d _server
+          python3 r16b4-reverse-patch.py _server --server
       - name: Collaudo del server
         working-directory: _server
         run: npm test
