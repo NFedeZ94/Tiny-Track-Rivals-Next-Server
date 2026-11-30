@@ -1,4 +1,4 @@
-name: Verifica TTR Server R16B.5-circuit1
+name: Verifica TTR Server R16B.6-balance1
 on:
   workflow_dispatch:
   push:
@@ -18,11 +18,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "0087600df20472980a95911a816903c4fcf8c199b1b3170bf15d835b0631e325  r16b5-server.zip" | sha256sum -c -
-          unzip -tq r16b5-server.zip
+          echo "69fc71b6c76d7d902b2f906d6aeb8e1f3b093c50f301285a26cecabf7efd921a  r16b6-server.zip" | sha256sum -c -
+          unzip -tq r16b6-server.zip
           mkdir -p _server
-          unzip -q r16b5-server.zip -d _server
-          test "$(cat _server/engine/version.txt)" = 'R16B.5-circuit1-engine'
+          unzip -q r16b6-server.zip -d _server
+          test "$(cat _server/engine/version.txt)" = 'R16B.6-balance1-engine'
       - name: Collaudo del server
         working-directory: _server
         run: npm test
