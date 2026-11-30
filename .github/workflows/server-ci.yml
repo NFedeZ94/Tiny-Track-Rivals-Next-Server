@@ -1,4 +1,4 @@
-name: Verifica TTR Server R16B.4-reverse1
+name: Verifica TTR Server R16B.5-circuit1
 on:
   workflow_dispatch:
   push:
@@ -18,11 +18,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "2a52774c91a0cfd96e87a96bac6c3603020e28f58a07d1e225d8a876f47acb74  r16b3-server.zip" | sha256sum -c -
-          unzip -tq r16b3-server.zip
+          echo "0087600df20472980a95911a816903c4fcf8c199b1b3170bf15d835b0631e325  r16b5-server.zip" | sha256sum -c -
+          unzip -tq r16b5-server.zip
           mkdir -p _server
-          unzip -q r16b3-server.zip -d _server
-          python3 r16b4-reverse-patch.py _server --server
+          unzip -q r16b5-server.zip -d _server
+          test "$(cat _server/engine/version.txt)" = 'R16B.5-circuit1-engine'
       - name: Collaudo del server
         working-directory: _server
         run: npm test
