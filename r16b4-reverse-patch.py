@@ -111,7 +111,7 @@ RECOVERY=r''' function updateRecovery(c,dt){
  }
 '''
 s=load(cpu)
-start=' function updateRecovery(c,dt) {'; end=' function tacticalTurboSafe(c,race){'
+start='function updateRecovery(c,dt) {'; end='function tacticalTurboSafe(c,race){'
 if s.count(start)!=1 or s.count(end)!=1: raise SystemExit('CPU recovery anchors mismatch')
 files[cpu]=s[:s.index(start)]+RECOVERY+s[s.index(end):]
 # Avoid obstacle-stuck checkpoint resets beating CPU's two recovery attempts.
